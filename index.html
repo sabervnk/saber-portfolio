@@ -248,7 +248,7 @@ html[lang=fa] input,html[lang=fa] textarea,html[lang=fa] button,html[lang=fa] se
     script.async = true;
     script.addEventListener('load', () => {
       loading = false;
-      window.turnstile.ready(render);
+      render();
     }, {once:true});
     script.addEventListener('error', () => {
       loading = false;
