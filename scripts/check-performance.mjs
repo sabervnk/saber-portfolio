@@ -8,10 +8,10 @@ const size = path => statSync(new URL(path.slice(1), root)).size;
 const css = html.match(/<style>([\s\S]+?)<\/style>/)[1];
 const scripts = [...html.matchAll(/<script>([\s\S]+?)<\/script>/g)];
 const responsiveImages = [...html.matchAll(/<img [^>]*\bsrcset="([^"]+)"[^>]*>/g)];
-const fonts = [...new Set(html.match(/\/assets\/landing-v2\/[\w.-]+\.woff/g))];
+const fonts = [...new Set(html.match(/\/fonts\/woff2\/YekanBakh-[\w-]+\.woff2/g))];
 
 assert.equal(responsiveImages.length, 3);
-assert.equal(fonts.length, 5);
+assert.equal(fonts.length, 4);
 assert.doesNotMatch(html, /portrait-cover-card\.png|data:image\/webp/);
 
 const maximumImageBytes = responsiveImages.reduce((sum, [, srcset]) =>
