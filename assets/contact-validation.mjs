@@ -22,9 +22,37 @@ function clear(field) {
  const warning = errors.get(field);
  if (!warning) return;
  warning.remove();
+ warning.positionWarning?.();
  field.removeAttribute('aria-invalid');
  field.removeAttribute('aria-describedby');
  errors.delete(field);
+}
+function attachWarning(field, warning) {
+ warning.dataset.fieldPopover = '';
+ const topLayer = typeof warning.showPopover === 'function';
+ if (topLayer) warning.setAttribute('popover','manual');
+ document.body.appendChild(warning);
+ if (topLayer) warning.showPopover();
+ function position() {
+  if (!warning.isConnected || !field.isConnected) {
+   window.removeEventListener('scroll',position,true);
+   window.removeEventListener('resize',position);
+   return;
+  }
+  const rect = field.getBoundingClientRect();
+  const {width,height} = warning.getBoundingClientRect();
+  const center = rect.left + rect.width/2;
+  const left = Math.max(10,Math.min(center-width/2,document.documentElement.clientWidth-width-10));
+  const above = rect.bottom+height+12>window.innerHeight && rect.top>height+12;
+  warning.style.left = left+'px';
+  warning.style.top = (above?rect.top-height-9:rect.bottom+9)+'px';
+  warning.style.visibility = rect.bottom<=0||rect.top>=window.innerHeight?'hidden':'';
+  warning.dataset.side = above?'above':'below';
+  warning.style.setProperty('--field-arrow',Math.max(12,Math.min(width-12,center-left))+'px');
+ }
+ window.addEventListener('scroll',position,true);
+ window.addEventListener('resize',position);
+ return position;
 }
 function show(field) {
  let warning = errors.get(field);
@@ -33,24 +61,27 @@ function show(field) {
   warning.id = 'contact-warning-'+field.name;
   warning.className = 'contact-field-warning';
   warning.setAttribute('role','alert');
-  field.after(warning);
+  warning.positionWarning = attachWarning(field, warning);
   field.setAttribute('aria-invalid','true');
   field.setAttribute('aria-describedby',warning.id);
   errors.set(field,warning);
  }
  const validity = field.validity;
  warning.textContent = text(validity.valueMissing?'required':validity.typeMismatch?'email':validity.tooLong?'long':'invalid');
+ warning.positionWarning();
 }
 form.addEventListener('invalid',event=>{
  event.preventDefault();
- show(event.target);
  firstInvalid ??= event.target;
  if (!focusFrame) focusFrame = requestAnimationFrame(()=>{
   focusFrame = undefined;
-  firstInvalid?.focus();
+  if(firstInvalid){firstInvalid.focus();show(firstInvalid);}
   firstInvalid = undefined;
  });
 },true);
+document.addEventListener('focusin',event=>{
+ for(const field of errors.keys())if(field!==event.target)clear(field);
+});
 form.addEventListener('input',({target})=>{
  if (!errors.has(target)) return;
  if (target.validity.valid) clear(target);
