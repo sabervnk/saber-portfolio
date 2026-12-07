@@ -20,10 +20,6 @@ const translations = [
     "rel=\"canonical\" href=\"https://sabervanaki.ir/fa/\""
   ],
   [
-    "<a class=\"top-contact\" href=\"#contact\">Contact</a>",
-    "<a class=\"top-contact\" href=\"#contact\">تماس</a>"
-  ],
-  [
     "href=\"/fa/\" lang=\"fa\" aria-label=\"Switch to Persian\">فارسی",
     "href=\"/\" lang=\"en\" aria-label=\"تغییر زبان به انگلیسی\">English"
   ],
@@ -31,14 +27,6 @@ const translations = [
     ">Saber Vanaki.<",
     ">صابر ونکی<",
     2
-  ],
-  [
-    ">Independent / Portfolio<",
-    ">طراح مستقل / نمونه‌کارها<"
-  ],
-  [
-    "</i>Index 2026",
-    "</i>مجموعه ۲۰۲۶"
   ],
   [
     "Design &amp; digital development</div>",
@@ -141,10 +129,6 @@ const translations = [
     "alt=\"صابر ونکی\""
   ],
   [
-    ">About<",
-    ">دربارهٔ من<"
-  ],
-  [
     ">Designer &amp; digital product builder<",
     ">طراح و توسعه‌دهندهٔ محصولات دیجیتال<"
   ],
@@ -155,10 +139,6 @@ const translations = [
   [
     "Let's <span>connect.</span>",
     "<span>با من</span> در ارتباط باشید."
-  ],
-  [
-    "Have a project in mind, a question, or an idea? Get in touch.",
-    "برای همکاری، طرح ایده یا پرسش‌های خود پیام بفرستید."
   ],
   [
     ">Full name<",
@@ -207,6 +187,90 @@ const translations = [
   [
     ">Digital works / 01—02<",
     ">پروژه‌های دیجیتال / ۰۱–۰۲<"
+  ],
+  [
+    "aria-label=\"Page sections\"",
+    "aria-label=\"بخش‌های صفحه\""
+  ],
+  [
+    "aria-label=\"Back to top\"",
+    "aria-label=\"بازگشت به بالای صفحه\""
+  ],
+  [
+    "Tell me what you’re working on, what you’d like to build, or what you need help with.",
+    "بگو روی چه چیزی کار می‌کنی، چه چیزی می‌خوای بسازی یا کجا به کمک نیاز داری."
+  ],
+  [
+    "data-copy=\"nav-works\">Work<",
+    "data-copy=\"nav-works\">نمونه‌کارها<"
+  ],
+  [
+    "data-copy=\"nav-about\">About<",
+    "data-copy=\"nav-about\">دربارهٔ من<"
+  ],
+  [
+    "data-copy=\"nav-contact\">Contact<",
+    "data-copy=\"nav-contact\">تماس<"
+  ],
+  [
+    "data-copy=\"hero-works\">View selected work<",
+    "data-copy=\"hero-works\">دیدن نمونه‌کارها<"
+  ],
+  [
+    "data-copy=\"hero-contact\">Start a conversation<",
+    "data-copy=\"hero-contact\">شروع گفتگو<"
+  ],
+  [
+    "data-copy=\"skill-product\">Product design<",
+    "data-copy=\"skill-product\">طراحی محصول<"
+  ],
+  [
+    "data-copy=\"skill-interface\">Interface design<",
+    "data-copy=\"skill-interface\">طراحی رابط<"
+  ],
+  [
+    "data-copy=\"skill-web\">Web development<",
+    "data-copy=\"skill-web\">توسعهٔ وب<"
+  ],
+  [
+    "data-copy=\"skill-prototype\">Prototyping<",
+    "data-copy=\"skill-prototype\">ساخت نمونهٔ اولیه<"
+  ],
+  [
+    "data-copy=\"skill-motion\">Motion &amp; interaction<",
+    "data-copy=\"skill-motion\">موشن و تعامل<"
+  ],
+  [
+    "data-copy=\"skill-toggle\">Pause motion<",
+    "data-copy=\"skill-toggle\">توقف حرکت<"
+  ],
+  [
+    "data-copy=\"about-title\">About me<",
+    "data-copy=\"about-title\">دربارهٔ من<"
+  ],
+  [
+    "data-copy=\"practice-title\">From the first idea to the finished product<",
+    "data-copy=\"practice-title\">از ایده تا محصول نهایی<"
+  ],
+  [
+    "data-copy=\"practice-copy\">I start by understanding the problem, then design the interface and build it for the web. Both projects above came out of that process.<",
+    "data-copy=\"practice-copy\">اول مسئله را می‌شناسم، بعد رابط را طراحی می‌کنم و آن را برای وب می‌سازم. هر دو پروژهٔ بالا با همین روش ساخته شده‌اند.<"
+  ],
+  [
+    "data-copy=\"practice-focus-label\">Focus<",
+    "data-copy=\"practice-focus-label\">تمرکز<"
+  ],
+  [
+    "data-copy=\"practice-focus\">Digital products and interfaces<",
+    "data-copy=\"practice-focus\">محصولات دیجیتال و رابط کاربری<"
+  ],
+  [
+    "data-copy=\"practice-process-label\">Process<",
+    "data-copy=\"practice-process-label\">روند کار<"
+  ],
+  [
+    "data-copy=\"practice-process\">Research, design and development<",
+    "data-copy=\"practice-process\">تحقیق، طراحی و توسعه<"
   ]
 ];
 let persian = english;

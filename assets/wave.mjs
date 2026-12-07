@@ -12,6 +12,9 @@
   const rowColors = rows.map((_, row) =>
     `rgba(210,255,36,${.22 + .48 * Math.sin(row / 24 * Math.PI)})`);
   let width, height, density, frameId = 0, visible = true;
+  let pointerX = .5, pointerY = .5, targetX = .5, targetY = .5;
+  let influence = 0, targetInfluence = 0, lastFrame;
+  const clamp = value => Math.max(0, Math.min(1, value));
 
   // Precompute the spatial part of the wave, which is the same in every frame.
   function mesh(steps, coordinates) {
@@ -30,6 +33,12 @@
   function draw(timestamp) {
     frameId = 0;
     if (!visible || document.hidden) return;
+    const delta = lastFrame === undefined ? 16 : Math.min(80, timestamp - lastFrame);
+    lastFrame = timestamp;
+    const easing = 1 - Math.exp(-delta / 95);
+    pointerX += (targetX - pointerX) * easing;
+    pointerY += (targetY - pointerY) * easing;
+    influence = motion.matches ? 0 : influence + (targetInfluence - influence) * easing;
     const time = motion.matches ? 0 : timestamp * .00065;
     const cos = Math.cos(time);
     const sin = Math.sin(time);
@@ -41,10 +50,18 @@
       context.beginPath();
       for (let step = 0; step < line.length; step++) {
         const [horizontal, baseline, s1, c1, c2, s2] = line[step];
-        const x = width * horizontal;
-        const y = height * (baseline + s1 * cos - c1 * sin + c2 * cosSlow - s2 * sinSlow);
-        if (step === 0) context.moveTo(x,y);
-        else context.lineTo(x,y);
+        const baseY = baseline + s1 * cos - c1 * sin + c2 * cosSlow - s2 * sinSlow;
+        let warpedX = horizontal;
+        let warpedY = baseY;
+        if (influence > .002) {
+          const dx = pointerX - horizontal;
+          const dy = pointerY - baseY;
+          const pull = influence * Math.exp(-17 * dx * dx - 6 * dy * dy);
+          warpedX += dx * pull * .23;
+          warpedY += dy * pull * .55 + Math.sin(dx * 16) * pull * .025;
+        }
+        if (step === 0) context.moveTo(width * warpedX, height * warpedY);
+        else context.lineTo(width * warpedX, height * warpedY);
       }
       context.stroke();
     }
@@ -95,7 +112,27 @@
       synchronize();
     }).observe(canvas);
   }
-  motion.addEventListener('change', synchronize);
+  canvas.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || motion.matches || !width || !height) return;
+    const {left, top} = canvas.getBoundingClientRect();
+    targetX = clamp((event.clientX - left) / width);
+    targetY = clamp((event.clientY - top) / height);
+    if (!targetInfluence && influence < .002) {
+      pointerX = targetX;
+      pointerY = targetY;
+    }
+    targetInfluence = 1;
+    synchronize();
+  });
+  function releasePointer() {
+    targetInfluence = 0;
+  }
+  canvas.addEventListener('pointerleave', releasePointer);
+  canvas.addEventListener('pointercancel', releasePointer);
+  motion.addEventListener('change', () => {
+    releasePointer();
+    synchronize();
+  });
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', synchronize);
   window.addEventListener('pageshow', synchronize);
