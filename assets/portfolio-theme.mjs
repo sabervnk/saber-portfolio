@@ -15,3 +15,12 @@ toggle.addEventListener('click', () => {
   applyTheme(theme);
   try { localStorage.setItem('portfolio-theme', theme); } catch {}
 });
+
+const header = document.querySelector('.site-header');
+function updateHeaderBackground() {
+  header.toggleAttribute('data-scrolled', window.scrollY > 0);
+}
+
+window.addEventListener('scroll', updateHeaderBackground, {passive: true});
+window.addEventListener('pageshow', updateHeaderBackground);
+updateHeaderBackground();
