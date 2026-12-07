@@ -4,10 +4,11 @@ import { readFileSync, statSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const html = readFileSync(new URL('index.html', root), 'utf8');
 const bytes = value => Buffer.byteLength(value);
-const size = path => statSync(new URL(path.slice(1), root)).size;
+const assetPath = path => path.split('?')[0];
+const size = path => statSync(new URL(assetPath(path).slice(1), root)).size;
 const persian = readFileSync(new URL('fa/index.html', root), 'utf8');
 const inlineCss = html.match(/<style>([\s\S]+?)<\/style>/)[1];
-const stylesheetPaths = [...new Set([...html.matchAll(/<link rel="stylesheet" href="(\/[^"]+)"/g)].map(([, path]) => path))];
+const stylesheetPaths = [...new Set([...html.matchAll(/<link rel="stylesheet" href="(\/[^"]+)"/g)].map(([, path]) => assetPath(path)))];
 const externalCssBytes = stylesheetPaths.reduce((total, path) => total + size(path), 0);
 const cssBytes = bytes(inlineCss) + externalCssBytes;
 const scripts = [...html.matchAll(/<script>([\s\S]+?)<\/script>/g)];
@@ -28,10 +29,10 @@ assert.equal(latinFonts.length, 3);
 const totalFonts = paths => paths.reduce((sum, path) => sum + size(path), 0);
 const fontBytes = Math.max(totalFonts(fonts), totalFonts(latinFonts));
 const uiScriptBytes = scripts.reduce((sum, [, code]) => sum + bytes(code), 0);
-const modules = new Set([...html.matchAll(/<script type="module" src="(\/assets\/[^"]+)"/g)].map(([, path]) => path));
+const modules = new Set([...html.matchAll(/<script type="module" src="(\/assets\/[^"]+)"/g)].map(([, path]) => assetPath(path)));
 for (const path of modules) {
   const module = readFileSync(new URL(path.slice(1), root), 'utf8');
-  for (const [, importedPath] of module.matchAll(/\bfrom ['"](\.\/[^'"]+\.mjs)['"]/g)) {
+  for (const [, importedPath] of module.matchAll(/\bfrom ['"](\.\/[^'"]+\.mjs(?:\?[^'"]*)?)['"]/g)) {
     modules.add(new URL(importedPath, 'https://content.invalid' + path).pathname);
   }
 }

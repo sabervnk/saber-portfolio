@@ -9,7 +9,7 @@ const defaults = {
  verification: ['ابتدا بررسی امنیتی را تکمیل کنید.', 'Complete the security check first.'],
  failure: ['ارسال پیام انجام نشد. دوباره تلاش کنید.', 'Unable to send your message. Please try again.'],
 };
-import { setupVerification } from './contact-verification.mjs';
+import { setupVerification } from './contact-verification.mjs?v=light-2';
 
 const form = document.querySelector('#contact-form');
 const verification = setupVerification(form);

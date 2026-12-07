@@ -35,9 +35,9 @@
     const phase = isStatic() ? 0 : (timestamp * .00125) % (turn * 2);
 
     const light = document.documentElement.dataset.theme === 'light';
-    const waveColor = light ? '76,111,19' : '210,255,36';
+    const waveColor = light ? '50,82,21' : '210,255,36';
     context.clearRect(0, 0, width, height);
-    context.lineWidth = .8;
+    context.lineWidth = light ? 1 : .8;
     for (const ribbon of ribbons) {
       context.beginPath();
       for (let index = 0; index < samples.length; index++) {
@@ -56,7 +56,7 @@
         if (index === 0) context.moveTo(sample.x * width, y * height);
         else context.lineTo(sample.x * width, y * height);
       }
-      context.strokeStyle = `rgba(${waveColor},${.19 + (ribbon + 1) * .15})`;
+      context.strokeStyle = `rgba(${waveColor},${(light ? .30 : .19) + (ribbon + 1) * .15})`;
       context.stroke();
     }
 
