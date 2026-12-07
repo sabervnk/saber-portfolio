@@ -4,6 +4,7 @@
   if (!context) return;
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const isStatic = () => motion.matches || document.documentElement.hasAttribute('data-static-wave');
   const mobile = matchMedia('(max-width:760px)');
   const steps = 180;
   const wavelength = .64;
@@ -30,8 +31,8 @@
     const easing = 1 - Math.exp(-delta / 95);
     pointerX += (targetX - pointerX) * easing;
     pointerY += (targetY - pointerY) * easing;
-    influence = motion.matches ? 0 : influence + (targetInfluence - influence) * easing;
-    const phase = motion.matches ? 0 : (timestamp * .00125) % (turn * 2);
+    influence = isStatic() ? 0 : influence + (targetInfluence - influence) * easing;
+    const phase = isStatic() ? 0 : (timestamp * .00125) % (turn * 2);
 
     const light = document.documentElement.dataset.theme === 'light';
     const waveColor = light ? '76,111,19' : '210,255,36';
@@ -68,7 +69,7 @@
       context.lineTo(x, y + sy * 12);
       context.stroke();
     }
-    if (!motion.matches) synchronize();
+    if (!isStatic()) synchronize();
   }
 
   function synchronize() {
@@ -101,7 +102,7 @@
     }).observe(canvas);
   }
   canvas.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || motion.matches || !width || !height) return;
+    if (event.pointerType !== 'mouse' || isStatic() || !width || !height) return;
     const {left, top} = canvas.getBoundingClientRect();
     targetX = clamp((event.clientX - left) / width);
     targetY = clamp((event.clientY - top) / height);
@@ -124,6 +125,6 @@
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', synchronize);
   window.addEventListener('pageshow', synchronize);
-  new MutationObserver(synchronize).observe(document.documentElement, {attributeFilter: ['data-theme']});
+  new MutationObserver(synchronize).observe(document.documentElement, {attributeFilter: ['data-theme', 'data-static-wave']});
   resize();
 })();
