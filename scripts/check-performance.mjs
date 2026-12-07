@@ -20,7 +20,13 @@ assert.doesNotMatch(html, /portrait-cover-card\.png|data:image\/webp/);
 
 const maximumImageBytes = responsiveImages.reduce((sum, [, srcset]) =>
   sum + Math.max(...srcset.split(',').map(candidate => size(candidate.trim().split(/\s+/)[0]))), 0);
-const fontBytes = fonts.reduce((sum, path) => sum + size(path), 0);
+const latinFonts = [...new Set(stylesheetPaths.flatMap(path => {
+  const stylesheet = readFileSync(new URL(path.slice(1), root), 'utf8');
+  return stylesheet.match(/\/fonts\/latin\/[\w.-]+\.woff2/g) ?? [];
+}))];
+assert.equal(latinFonts.length, 3);
+const totalFonts = paths => paths.reduce((sum, path) => sum + size(path), 0);
+const fontBytes = Math.max(totalFonts(fonts), totalFonts(latinFonts));
 const uiScriptBytes = scripts.reduce((sum, [, code]) => sum + bytes(code), 0);
 const modules = new Set([...html.matchAll(/<script type="module" src="(\/assets\/[^"]+)"/g)].map(([, path]) => path));
 for (const path of modules) {
@@ -36,7 +42,7 @@ const firstPartyBytes = htmlBytes + externalCssBytes + externalScriptBytes + max
 for (const [label, used, limit] of [
   ['First-party page (uncompressed, all font weights and largest image per slot)', firstPartyBytes, 375*1024],
   ['HTML, including inline CSS and JavaScript', htmlBytes, 45*1024],
-  ['First-party CSS', cssBytes, 28*1024],
+  ['First-party CSS', cssBytes, 33*1024],
   ['First-party JavaScript', uiScriptBytes + externalScriptBytes, 22*1024],
 ]) {
   assert(used <= limit, label + ' exceeds ' + limit + ' bytes (actual: ' + used + ')');

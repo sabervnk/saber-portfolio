@@ -53,8 +53,8 @@ const translations = [
     "aria-label=\"نمونه‌کارهای منتخب\""
   ],
   [
-    ">Selected works<",
-    ">نمونه‌کارهای منتخب<"
+    "<div class=\"sectionhead mono\"><span>Selected works</span>",
+    "<div class=\"sectionhead mono\"><span>نمونه‌کارهای منتخب</span>"
   ],
   [
     ">Two projects · 2026<",
@@ -117,10 +117,6 @@ const translations = [
     ">مشاهدهٔ ملک‌سنج<"
   ],
   [
-    "<div class=\"sectionhead mono\"><span>Contact</span></div>",
-    "<div class=\"sectionhead mono\"><span>ارتباط با من</span></div>"
-  ],
-  [
     "aria-label=\"About\"",
     "aria-label=\"دربارهٔ من\""
   ],
@@ -135,26 +131,6 @@ const translations = [
   [
     "I design and build clear, useful digital experiences — from idea to execution.",
     "محصولات دیجیتال ساده و کاربردی می‌سازم، از ایده تا اجرا."
-  ],
-  [
-    "Let's <span>connect.</span>",
-    "<span>با من</span> در ارتباط باشید."
-  ],
-  [
-    ">Full name<",
-    ">نام و نام خانوادگی<"
-  ],
-  [
-    ">Email<",
-    ">ایمیل<"
-  ],
-  [
-    ">Subject<",
-    ">موضوع<"
-  ],
-  [
-    ">Message<",
-    ">پیام<"
   ],
   [
     "placeholder=\"Your name\"",
@@ -177,10 +153,6 @@ const translations = [
     ">ارسال پیام<"
   ],
   [
-    "Your details will be sent via Formspree to respond to your inquiry.",
-    "اطلاعات این فرم از طریق Formspree ارسال می‌شود تا بتوانم به پیام شما پاسخ دهم."
-  ],
-  [
     ">© 2026 Saber Vanaki.<",
     ">© ۲۰۲۶ صابر ونکی<"
   ],
@@ -195,10 +167,6 @@ const translations = [
   [
     "aria-label=\"Back to top\"",
     "aria-label=\"بازگشت به بالای صفحه\""
-  ],
-  [
-    "Tell me what you’re working on, what you’d like to build, or what you need help with.",
-    "بگو روی چه چیزی کار می‌کنی، چه چیزی می‌خوای بسازی یا کجا به کمک نیاز داری."
   ],
   [
     "data-copy=\"nav-works\">Work<",
@@ -241,36 +209,104 @@ const translations = [
     "data-copy=\"skill-motion\">موشن و تعامل<"
   ],
   [
-    "data-copy=\"skill-toggle\">Pause motion<",
-    "data-copy=\"skill-toggle\">توقف حرکت<"
-  ],
-  [
-    "data-copy=\"about-title\">About me<",
-    "data-copy=\"about-title\">دربارهٔ من<"
-  ],
-  [
-    "data-copy=\"practice-title\">From the first idea to the finished product<",
-    "data-copy=\"practice-title\">از ایده تا محصول نهایی<"
-  ],
-  [
-    "data-copy=\"practice-copy\">I start by understanding the problem, then design the interface and build it for the web. Both projects above came out of that process.<",
-    "data-copy=\"practice-copy\">اول مسئله را می‌شناسم، بعد رابط را طراحی می‌کنم و آن را برای وب می‌سازم. هر دو پروژهٔ بالا با همین روش ساخته شده‌اند.<"
-  ],
-  [
     "data-copy=\"practice-focus-label\">Focus<",
     "data-copy=\"practice-focus-label\">تمرکز<"
   ],
   [
-    "data-copy=\"practice-focus\">Digital products and interfaces<",
-    "data-copy=\"practice-focus\">محصولات دیجیتال و رابط کاربری<"
+    "<span>Let’s connect.</span>",
+    "<span>با من در ارتباط باشید.</span>"
   ],
   [
-    "data-copy=\"practice-process-label\">Process<",
-    "data-copy=\"practice-process-label\">روند کار<"
+    "Have a project in mind, a question, or an idea? Get in touch.",
+    "پروژه، سؤال یا ایده‌ای داری؟ با من در ارتباط باش."
   ],
   [
-    "data-copy=\"practice-process\">Research, design and development<",
-    "data-copy=\"practice-process\">تحقیق، طراحی و توسعه<"
+    "Your details are used only to reply to your inquiry. Message is limited to 500 characters.",
+    "اطلاعاتت برای پاسخ به پیام استفاده می‌شه. متن پیام حداکثر ۵۰۰ نویسه است."
+  ],
+  [
+    "aria-hidden=\"true\">0/500<",
+    "aria-hidden=\"true\">۰/۵۰۰<"
+  ],
+  [
+    "data-copy=\"about-title\">02 / About<",
+    "data-copy=\"about-title\">۰۲ / دربارهٔ من<"
+  ],
+  [
+    "data-copy=\"about-since\">Independent since 2019<",
+    "data-copy=\"about-since\">فعالیت مستقل از ۲۰۱۹<"
+  ],
+  [
+    "data-copy=\"profile-kicker\">03 / About<",
+    "data-copy=\"profile-kicker\">۰۳ / دربارهٔ من<"
+  ],
+  [
+    "data-copy=\"profile-action\">Get in touch →<",
+    "data-copy=\"profile-action\">تماس با من ←<"
+  ],
+  [
+    "data-copy=\"practice-title\">Small, independent practice. Product thinking first, pixels second.<",
+    "data-copy=\"practice-title\">یک فعالیت مستقل با تمرکز بر محصول. اول مسئله را حل می‌کنم، بعد سراغ جزئیات بصری می‌روم.<"
+  ],
+  [
+    "data-copy=\"practice-copy\">Every project starts with a real problem. I map the flow, shape the interface, then build it — so what ships is the same thing that was designed.<",
+    "data-copy=\"practice-copy\">هر پروژه از یک مسئلهٔ واقعی شروع می‌شود. مسیر کاربر را ترسیم می‌کنم، رابط را طراحی می‌کنم و بعد همان چیزی را که طراحی شده می‌سازم.<"
+  ],
+  [
+    "data-copy=\"practice-focus\">Digital products &amp; interface systems<",
+    "data-copy=\"practice-focus\">محصولات دیجیتال و سیستم‌های رابط کاربری<"
+  ],
+  [
+    "data-copy=\"practice-process-label\">Practice<",
+    "data-copy=\"practice-process-label\">روش کار<"
+  ],
+  [
+    "data-copy=\"practice-process\">Concept, design, build<",
+    "data-copy=\"practice-process\">ایده‌پردازی، طراحی، ساخت<"
+  ],
+  [
+    "data-copy=\"practice-status-label\">Status<",
+    "data-copy=\"practice-status-label\">وضعیت<"
+  ],
+  [
+    "data-copy=\"practice-status\">Open for selected projects<",
+    "data-copy=\"practice-status\">آمادهٔ همکاری در پروژه‌های منتخب<"
+  ],
+  [
+    "data-copy=\"contact-kicker\">04 / Contact<",
+    "data-copy=\"contact-kicker\">۰۴ / تماس<"
+  ],
+  [
+    "data-copy=\"reply-time\">Replies within 1–2 days<",
+    "data-copy=\"reply-time\">پاسخ ظرف ۱ تا ۲ روز<"
+  ],
+  [
+    "data-copy=\"contact-email\">Email<",
+    "data-copy=\"contact-email\">ایمیل<"
+  ],
+  [
+    "data-copy=\"contact-works\">Selected works<",
+    "data-copy=\"contact-works\">نمونه‌کارهای منتخب<"
+  ],
+  [
+    "data-copy=\"contact-works-caption\">Two products, one practice<",
+    "data-copy=\"contact-works-caption\">دو محصول، یک رویکرد<"
+  ],
+  [
+    "data-copy=\"field-name\">01 / Full name<",
+    "data-copy=\"field-name\">۰۱ / نام و نام خانوادگی<"
+  ],
+  [
+    "data-copy=\"field-email\">02 / Email<",
+    "data-copy=\"field-email\">۰۲ / ایمیل<"
+  ],
+  [
+    "data-copy=\"field-subject\">03 / Subject<",
+    "data-copy=\"field-subject\">۰۳ / موضوع<"
+  ],
+  [
+    "data-copy=\"field-message\">04 / Message<",
+    "data-copy=\"field-message\">۰۴ / پیام<"
   ]
 ];
 let persian = english;

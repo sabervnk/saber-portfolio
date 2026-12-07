@@ -33,17 +33,13 @@ html { scroll-behavior: smooth }
 .skill-track, .skill-list { display: flex; direction: ltr; width: max-content; gap: 0 }
 .skill-list { list-style: none; margin: 0; padding: 0; color: var(--muted) }
 .skill-list li {
-  display: flex; align-items: center; padding-inline-end: clamp(26px, 4vw, 64px);
+  display: flex; align-items: center; padding-inline-end: clamp(9px, 1.5vw, 24px);
   min-height: 42px; white-space: nowrap;
 }
-.skill-list li::after { content: '•'; color: var(--lime); margin-inline-start: clamp(26px, 4vw, 64px) }
-html[lang=fa] .skill-list li { direction: rtl; padding-inline: 0 clamp(26px, 4vw, 64px) }
+.skill-list li::after { content: '•'; color: var(--lime); margin-inline-start: clamp(9px, 1.5vw, 24px) }
+html[lang=fa] .skill-list li { direction: rtl; padding-inline: 0 clamp(9px, 1.5vw, 24px) }
 .skill-strip[data-active] .skill-track { animation: skill-marquee 29s linear infinite }
-.skill-strip[data-paused] .skill-track, .skill-mask:hover .skill-track { animation-play-state: paused }
-.skill-pause {
-  flex: none; min-height: 44px; color: var(--muted); background: transparent;
-  border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
-}
+.skill-mask:hover .skill-track { animation-play-state: paused }
 @keyframes skill-marquee { to { transform: translateX(-50%) } }
 .about, .contact {
   margin-block-start: clamp(32px, 6vw, 80px);
@@ -99,12 +95,82 @@ html[lang=fa] .skill-list li { direction: rtl; padding-inline: 0 clamp(26px, 4vw
   html { scroll-behavior: auto }
   .skill-strip .skill-track { animation: none; width: auto }
   .skill-strip .skill-list { flex-wrap: wrap; width: auto }
-  .skill-strip [aria-hidden=true], .skill-pause { display: none }
+  .skill-strip [aria-hidden=true] { display: none }
 }
 
-.skill-strip[data-active] .skill-list { min-width: min(1530px, 100vw); justify-content: space-between }
+.skill-strip[data-active] .skill-list { flex-shrink: 0 }
+.skill-mask { mask-image: linear-gradient(to right, transparent, black 10px, black calc(100% - 10px), transparent) }
 .skill-strip:not([data-active]) .skill-track,
 .skill-strip:not([data-active]) .skill-list { width: auto; flex-wrap: wrap }
 @media (prefers-reduced-motion: reduce) {
   .skill-strip[data-active] .skill-list { min-width: 0 }
+}
+
+@font-face {
+  font-family: "Space Grotesk"; src: url('/fonts/latin/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-style: normal; font-weight: 300 700; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans"; src: url('/fonts/latin/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-style: normal; font-weight: 100 1000; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; src: url('/fonts/latin/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+html[lang=en] {
+  --font-heading: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html[lang=en] body { font-family: var(--font-body) }
+html[lang=en] :is(h1,h2,h3,.profile-name) { font-family: var(--font-heading) }
+html[lang=en] .mono, html[lang=en] .section-nav { font-family: var(--font-label); font-weight: 400 }
+.about, .contact { padding-block: 18px clamp(32px, 4vw, 68px) }
+.about .sectionhead, .contact .sectionhead { color: var(--muted); margin-block: 0 26px }
+.about-layout { grid-template-columns: minmax(0, .95fr) minmax(0, 1.12fr); margin-block-start: 0 }
+.about .profile-card {
+  grid-template-columns: minmax(0, 178px) minmax(0, 1fr); align-items: start; gap: 22px;
+  background: transparent; padding: 19px; border-color: #252720;
+}
+.about .profile-card img { object-fit: cover; aspect-ratio: 3 / 4 }
+.profile-kicker { display: block; color: var(--lime); margin-block: 5px 9px }
+.profile-action { margin-block-start: 10px; font-size: 11px; min-height: 35px; padding-inline: 13px }
+.practice h3 { font-size: clamp(22px, 2vw, 32px); line-height: 1.12 }
+.practice p { margin-block: 16px 28px }
+.practice dt { text-transform: uppercase; font-family: var(--font-label, inherit); font-size: 11px; letter-spacing: .08em }
+.practice dl div { align-items: baseline; border-color: #272922; padding-block: 14px }
+.practice dd { text-align: end }
+.contact .contact-layout, html[lang=fa] .contact .contact-layout {
+  grid-template-columns: minmax(0, .64fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); padding-block-start: 6px;
+}
+.contact .contact-intro h2 { font-size: clamp(38px, 4.2vw, 62px); margin-block-end: 12px }
+.contact .contact-intro h2 span { color: var(--bg); background: var(--lime); box-decoration-break: clone }
+.contact-links { display: grid; gap: 12px; margin-top: 28px }
+.contact-links a {
+  display: flex; align-items: center; gap: 11px; min-width: 0; padding: 12px 16px;
+  border: 1px solid #2b2d24; border-radius: 8px; background: #14150f;
+  color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
+}
+.contact-links a:hover, .contact-links a:focus-visible { border-color: var(--lime) }
+.contact-links small { display: block; color: var(--muted); font-size: 10px }
+.contact-icon { display: grid; place-items: center; flex: 0 0 32px; min-height: 32px; border-radius: 6px; background: #24271b; color: var(--lime) }
+.contact .contact-form { background: transparent; border-color: #252720; gap: 18px }
+.contact .contact-form :is(input,textarea) { background: #161711; border-color: #303126; font-size: 14px }
+.contact .contact-form textarea { min-height: 140px }
+.contact .contact-send { min-height: 52px; letter-spacing: .08em; font-size: 12px }
+.contact-field-head { display: flex; justify-content: space-between; gap: 10px }
+#contact-character-count { font-variant-numeric: tabular-nums; white-space: nowrap }
+@media (max-width: 760px) {
+  .contact .contact-layout, html[lang=fa] .contact .contact-layout { grid-template-columns: minmax(0, 1fr) }
+  .about .profile-card { grid-template-columns: minmax(0, 110px) minmax(0, 1fr); gap: 14px }
+  .contact .contact-form :is(input, textarea) { font-size: 16px }
+}
+
+/* Match the reference sections while keeping the rest of the page in its existing grid. */
+.about, .contact { --lime: #aff041 }
+.contact .contact-intro h2 { font-size: clamp(38px, 3.5vw, 49px) }
+.contact .contact-intro p { max-width: 37ch }
+@media (min-width: 1300px) {
+  .about, .contact { margin-inline: calc(-1 * min(56px, (100vw - 1300px) / 10)) }
 }

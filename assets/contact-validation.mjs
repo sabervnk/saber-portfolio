@@ -13,6 +13,15 @@ import { setupVerification } from './contact-verification.mjs';
 
 const form = document.querySelector('#contact-form');
 const verification = setupVerification(form);
+const messageField = form.elements.namedItem('message');
+const characterCount = form.querySelector('#contact-character-count');
+function updateCharacterCount() {
+ const numbers = new Intl.NumberFormat(document.documentElement.lang, {useGrouping:false});
+ characterCount.textContent = numbers.format(messageField.value.length) + '/' + numbers.format(messageField.maxLength);
+}
+messageField.addEventListener('input', updateCharacterCount);
+form.addEventListener('reset', () => queueMicrotask(updateCharacterCount));
+updateCharacterCount();
 const submit = form.querySelector('button[type=submit],button:not([type])');
 const status = form.querySelector('.contact-feedback');
 const caption = submit.querySelector('span');
@@ -106,6 +115,7 @@ function setStatus(reason) {
 new MutationObserver(() => {
  for (const field of errors.keys()) show(field);
  renderStatus();
+ updateCharacterCount();
 }).observe(document.documentElement,{attributeFilter:['lang']});
 form.addEventListener('submit', async event => {
  event.preventDefault();

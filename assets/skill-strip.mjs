@@ -1,29 +1,24 @@
 const strip = document.querySelector('.skill-strip');
-const list = strip.querySelector('.skill-list');
-const button = strip.querySelector('.skill-pause');
-const duplicate = list.cloneNode(true);
-duplicate.setAttribute('aria-hidden', 'true');
-for (const item of duplicate.querySelectorAll('[data-copy]')) item.removeAttribute('data-copy');
-list.after(duplicate);
-strip.setAttribute('data-active', '');
-button.hidden = false;
+const mask = strip.querySelector('.skill-mask');
+const track = strip.querySelector('.skill-track');
+const list = track.querySelector('.skill-list');
 
-function updateButton() {
-  const paused = strip.hasAttribute('data-paused');
-  const persian = document.documentElement.lang === 'fa';
-  button.setAttribute('aria-pressed', String(paused));
-  button.textContent = paused
-    ? (persian ? 'ادامهٔ حرکت' : 'Resume motion')
-    : (persian ? 'توقف حرکت' : 'Pause motion');
+function refreshCopies() {
+  const width = list.getBoundingClientRect().width;
+  if (!width || !mask.clientWidth) return;
+  const half = Math.max(1, Math.ceil(mask.clientWidth / width));
+  for (const copy of Array.from(track.children).slice(1)) copy.remove();
+  for (let index = 1; index < half * 2; index++) {
+    const copy = list.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    for (const item of copy.querySelectorAll('[data-copy]')) item.removeAttribute('data-copy');
+    track.append(copy);
+  }
+  strip.setAttribute('data-active', '');
 }
 
-button.addEventListener('click', () => {
-  strip.toggleAttribute('data-paused');
-  updateButton();
-});
-new MutationObserver(() => {
-  Array.from(list.children).forEach((item, index) => {
-    duplicate.children[index].textContent = item.textContent;
-  });
-  updateButton();
-}).observe(document.documentElement, {attributeFilter: ['lang']});
+const size = new ResizeObserver(refreshCopies);
+size.observe(mask);
+size.observe(list);
+new MutationObserver(refreshCopies).observe(document.documentElement,{attributeFilter:['lang']});
+refreshCopies();
