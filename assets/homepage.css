@@ -1,17 +1,29 @@
 html { scroll-behavior: smooth }
 #top, #works, #about, #contact { scroll-margin-block-start: 100px }
 .top {
-  position: sticky; inset-block-start: 0; z-index: 5; gap: 16px;
-  min-height: 68px; padding-block: 8px;
+  position: sticky; inset-block-start: 0; z-index: 5; gap: clamp(15px, 2vw, 30px);
+  min-height: 72px; padding-block: 8px;
   background: var(--bg);
 }
 .brand { color: var(--ink); text-decoration: none }
-.section-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 20px }
+.header-navigation { display: flex; align-items: center; gap: clamp(22px, 3vw, 45px); margin-inline-start: auto }
+.section-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 34px) }
 .section-nav a {
   display: inline-flex; align-items: center; min-height: 44px;
-  color: var(--muted); text-decoration: none; font-weight: 700;
+  color: var(--muted); text-decoration: none; font-weight: 400;
 }
 .section-nav a:hover, .section-nav a:focus-visible { color: var(--lime); text-decoration: underline; text-underline-offset: 5px }
+.header-index {
+  display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); line-height: 1.45;
+  padding-inline-start: clamp(22px, 3vw, 40px); border-inline-start: 1px solid var(--line);
+  color: var(--muted); white-space: nowrap;
+}
+.header-index-year { display: inline-flex; align-items: center; gap: 8px }
+.header-index-year::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lime);
+}
+html[lang=en] :is(.section-nav, .header-index) { font-size: 11px; letter-spacing: .14em }
+@media (max-width: 960px) { .header-index { display: none } }
 .hero { padding-block: clamp(38px, 6vw, 94px); grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) }
 .hero h1 { font-size: clamp(56px, 7.4vw, 120px) }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 26px }
@@ -83,7 +95,8 @@ html[lang=fa] .skill-list li { direction: rtl; padding-inline: 0 clamp(9px, 1.5v
 @media (max-width: 760px) {
   #top, #works, #about, #contact { scroll-margin-block-start: 128px }
   .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px }
-  .section-nav { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start }
+  .header-navigation { grid-row: 2; grid-column: 1 / -1; margin-inline-start: 0 }
+  .section-nav { justify-content: flex-start }
   .hero, .about-layout, .contact .contact-layout, html[lang=fa] .contact .contact-layout { grid-template-columns: minmax(0, 1fr) }
   .about .profile-card { grid-template-columns: minmax(0, 105px) minmax(0, 1fr) }
 }
@@ -124,7 +137,9 @@ html[lang=en] {
   --font-label: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 html[lang=en] body { font-family: var(--font-body) }
-html[lang=en] :is(h1,h2,h3,.profile-name) { font-family: var(--font-heading) }
+html[lang=en] :is(h1,h2,h3,.profile-name,.brand-name) { font-family: var(--font-heading) }
+html[lang=en] :is(.tagline,.section-action,.project-link,.contact-form :is(input,textarea),.contact-links a,.practice dd,.contact-note,.contact-feedback) { font-family: var(--font-body) }
+html[lang=en] :is(.about .sectionhead h2,.contact-send,.practice dt,.profile-action,.contact-field-head) { font-family: var(--font-label); font-weight: 400 }
 html[lang=en] .mono, html[lang=en] .section-nav { font-family: var(--font-label); font-weight: 400 }
 .about, .contact { padding-block: 18px clamp(32px, 4vw, 68px) }
 .about .sectionhead, .contact .sectionhead { color: var(--muted); margin-block: 0 26px }

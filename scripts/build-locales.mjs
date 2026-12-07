@@ -169,7 +169,7 @@ const translations = [
     "aria-label=\"بازگشت به بالای صفحه\""
   ],
   [
-    "data-copy=\"nav-works\">Work<",
+    "data-copy=\"nav-works\">Works<",
     "data-copy=\"nav-works\">نمونه‌کارها<"
   ],
   [
@@ -307,6 +307,14 @@ const translations = [
   [
     "data-copy=\"field-message\">04 / Message<",
     "data-copy=\"field-message\">۰۴ / پیام<"
+  ],
+  [
+    "data-copy=\"header-portfolio\">Independent / Portfolio<",
+    "data-copy=\"header-portfolio\">مستقل / پورتفولیو<"
+  ],
+  [
+    "data-copy=\"header-index\">Index 2026<",
+    "data-copy=\"header-index\">مجموعهٔ ۲۰۲۶<"
   ]
 ];
 let persian = english;
