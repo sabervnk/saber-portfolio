@@ -5,30 +5,25 @@
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width:760px)');
-  const rows = Array.from({length:25}, (_, row) =>
-    mesh(88, step => [step / 88, row / 24]));
-  const columns = Array.from({length:53}, (_, column) =>
-    mesh(24, step => [column / 52, step / 24]));
-  const rowColors = rows.map((_, row) =>
-    `rgba(210,255,36,${.22 + .48 * Math.sin(row / 24 * Math.PI)})`);
+  const steps = 180;
+  const samples = Array.from({length: steps + 1}, (_, index) => {
+    const angle = index / steps * Math.PI * 2;
+    const sine = Math.sin(angle);
+    const cosine = Math.cos(angle);
+    const denominator = 1 + sine * sine;
+    return {
+      x: cosine / denominator,
+      y: 2.7 * sine * cosine / denominator,
+      flowSin: Math.sin(angle * 3),
+      flowCos: Math.cos(angle * 3),
+      drift: Math.sin(angle * 2),
+    };
+  });
+  const ribbons = Array.from({length: 23}, (_, index) => (index - 11) / 11);
   let width, height, density, frameId = 0, visible = true;
   let pointerX = .5, pointerY = .5, targetX = .5, targetY = .5;
   let influence = 0, targetInfluence = 0, lastFrame;
   const clamp = value => Math.max(0, Math.min(1, value));
-
-  // Precompute the spatial part of the wave, which is the same in every frame.
-  function mesh(steps, coordinates) {
-    return Array.from({length:steps + 1}, (_, step) => {
-      const [x,z] = coordinates(step);
-      const a = (x - .5) * 2;
-      const b = (z - .5) * 2;
-      const first = a * 5.2 + b * 2.3;
-      const second = a * 2.1 - b * 3;
-      return [.5 + a * .40 + b * .075, .43 + b * .14,
-        Math.sin(first) * .225, Math.cos(first) * .225,
-        Math.cos(second) * .0975, Math.sin(second) * .0975];
-    });
-  }
 
   function draw(timestamp) {
     frameId = 0;
@@ -39,45 +34,42 @@
     pointerX += (targetX - pointerX) * easing;
     pointerY += (targetY - pointerY) * easing;
     influence = motion.matches ? 0 : influence + (targetInfluence - influence) * easing;
-    const time = motion.matches ? 0 : timestamp * .00065;
-    const cos = Math.cos(time);
-    const sin = Math.sin(time);
-    const cosSlow = Math.cos(time * .6);
-    const sinSlow = Math.sin(time * .6);
+    const phase = motion.matches ? 0 : timestamp * .00115;
+    const sine = Math.sin(phase);
+    const cosine = Math.cos(phase);
+    const aspect = width / height;
+    const shapeHeight = Math.min(.26, aspect * .24);
+
     context.clearRect(0, 0, width, height);
-    context.lineWidth = .65;
-    function stroke(line) {
+    context.lineWidth = .75;
+    for (const ribbon of ribbons) {
       context.beginPath();
-      for (let step = 0; step < line.length; step++) {
-        const [horizontal, baseline, s1, c1, c2, s2] = line[step];
-        const baseY = baseline + s1 * cos - c1 * sin + c2 * cosSlow - s2 * sinSlow;
-        let warpedX = horizontal;
-        let warpedY = baseY;
+      for (let index = 0; index < samples.length; index++) {
+        const sample = samples[index];
+        const flow = sample.flowSin * cosine - sample.flowCos * sine;
+        let x = .5 + sample.x * (.404 + ribbon * .024) + ribbon * sample.drift * .006;
+        let y = .44 + sample.y * shapeHeight * (1 + ribbon * .19) + ribbon * (.026 + flow * .014);
         if (influence > .002) {
-          const dx = pointerX - horizontal;
-          const dy = pointerY - baseY;
-          const pull = influence * Math.exp(-17 * dx * dx - 6 * dy * dy);
-          warpedX += dx * pull * .23;
-          warpedY += dy * pull * .55 + Math.sin(dx * 16) * pull * .025;
+          const dx = pointerX - x;
+          const dy = pointerY - y;
+          const pull = influence * Math.exp(-21 * dx * dx - 9 * dy * dy);
+          x += dx * pull * .29;
+          y += dy * pull * .62 + Math.sin(dx * 18) * pull * .018;
         }
-        if (step === 0) context.moveTo(width * warpedX, height * warpedY);
-        else context.lineTo(width * warpedX, height * warpedY);
+        if (index === 0) context.moveTo(x * width, y * height);
+        else context.lineTo(x * width, y * height);
       }
+      context.strokeStyle = `rgba(210,255,36,${.23 + (1 - Math.abs(ribbon)) * .30})`;
       context.stroke();
     }
-    rows.forEach((line, index) => {
-      context.strokeStyle = rowColors[index];
-      stroke(line);
-    });
-    context.strokeStyle = 'rgba(210,255,36,.40)';
-    columns.forEach(stroke);
-    context.strokeStyle = '#d4ff24';
-    context.lineWidth = 1.4;
-    for (const [x,y,sx,sy] of [[12,15,1,1],[width-12,15,-1,1],[12,height-50,1,-1],[width-12,height-50,-1,-1]]) {
+
+    context.strokeStyle = 'rgba(212,255,36,.52)';
+    context.lineWidth = 1;
+    for (const [x, y, sx, sy] of [[12,15,1,1],[width-12,15,-1,1],[12,height-50,1,-1],[width-12,height-50,-1,-1]]) {
       context.beginPath();
-      context.moveTo(x + sx * 13, y);
-      context.lineTo(x,y);
-      context.lineTo(x, y + sy * 13);
+      context.moveTo(x + sx * 12, y);
+      context.lineTo(x, y);
+      context.lineTo(x, y + sy * 12);
       context.stroke();
     }
     if (!motion.matches) synchronize();
