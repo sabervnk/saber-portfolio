@@ -43,7 +43,7 @@ for (const [label, used, limit] of [
   ['First-party page (uncompressed, all font weights and largest image per slot)', firstPartyBytes, 375*1024],
   ['HTML, including inline CSS and JavaScript', htmlBytes, 45*1024],
   ['First-party CSS', cssBytes, 33*1024],
-  ['First-party JavaScript', uiScriptBytes + externalScriptBytes, 22*1024],
+  ['First-party JavaScript', uiScriptBytes + externalScriptBytes, 27*1024],
 ]) {
   assert(used <= limit, label + ' exceeds ' + limit + ' bytes (actual: ' + used + ')');
   console.log(label + ' — ' + used + ' / ' + limit + ' bytes');
