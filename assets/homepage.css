@@ -166,3 +166,11 @@ html[lang=en] .mono, html[lang=en] .section-nav { font-family: var(--font-label)
   .about .profile-card { grid-template-columns: minmax(0, 110px) minmax(0, 1fr); gap: 14px }
   .contact .contact-form :is(input, textarea) { font-size: 16px }
 }
+
+/* Match the reference sections while keeping the rest of the page in its existing grid. */
+.about, .contact { --lime: #aff041 }
+.contact .contact-intro h2 { font-size: clamp(38px, 3.5vw, 49px) }
+.contact .contact-intro p { max-width: 37ch }
+@media (min-width: 1300px) {
+  .about, .contact { margin-inline: calc(-1 * min(56px, (100vw - 1300px) / 10)) }
+}
