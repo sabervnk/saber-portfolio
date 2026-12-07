@@ -3,7 +3,7 @@ html { scroll-behavior: smooth }
 .top {
   position: sticky; inset-block-start: 0; z-index: 5; gap: clamp(15px, 2vw, 30px);
   min-height: 72px; padding-block: 8px;
-  background: var(--bg);
+  backdrop-filter: blur(14px);
 }
 .brand { color: var(--ink); text-decoration: none }
 .header-navigation { display: flex; align-items: center; gap: clamp(22px, 3vw, 45px); margin-inline-start: auto }
