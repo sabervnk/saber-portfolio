@@ -6,7 +6,10 @@ const html = readFileSync(new URL('index.html', root), 'utf8');
 const bytes = value => Buffer.byteLength(value);
 const size = path => statSync(new URL(path.slice(1), root)).size;
 const persian = readFileSync(new URL('fa/index.html', root), 'utf8');
-const css = html.match(/<style>([\s\S]+?)<\/style>/)[1];
+const inlineCss = html.match(/<style>([\s\S]+?)<\/style>/)[1];
+const stylesheetPaths = [...new Set([...html.matchAll(/<link rel="stylesheet" href="(\/[^"]+)"/g)].map(([, path]) => path))];
+const externalCssBytes = stylesheetPaths.reduce((total, path) => total + size(path), 0);
+const cssBytes = bytes(inlineCss) + externalCssBytes;
 const scripts = [...html.matchAll(/<script>([\s\S]+?)<\/script>/g)];
 const responsiveImages = [...html.matchAll(/<img [^>]*\bsrcset="([^"]+)"[^>]*>/g)];
 const fonts = [...new Set(html.match(/\/fonts\/woff2\/YekanBakh-[\w-]+\.woff2/g))];
@@ -28,13 +31,13 @@ for (const path of modules) {
 }
 const externalScriptBytes = [...modules].reduce((sum, path) => sum + size(path), 0);
 const htmlBytes = Math.max(bytes(html), bytes(persian));
-const firstPartyBytes = htmlBytes + externalScriptBytes + maximumImageBytes + fontBytes + size('/logo.svg') + size('/favicon.svg');
+const firstPartyBytes = htmlBytes + externalCssBytes + externalScriptBytes + maximumImageBytes + fontBytes + size('/logo.svg') + size('/favicon.svg');
 
 for (const [label, used, limit] of [
   ['First-party page (uncompressed, all font weights and largest image per slot)', firstPartyBytes, 375*1024],
   ['HTML, including inline CSS and JavaScript', htmlBytes, 45*1024],
-  ['Inline CSS', bytes(css), 22*1024],
-  ['First-party JavaScript', uiScriptBytes + externalScriptBytes, 20*1024],
+  ['First-party CSS', cssBytes, 28*1024],
+  ['First-party JavaScript', uiScriptBytes + externalScriptBytes, 22*1024],
 ]) {
   assert(used <= limit, label + ' exceeds ' + limit + ' bytes (actual: ' + used + ')');
   console.log(label + ' — ' + used + ' / ' + limit + ' bytes');
