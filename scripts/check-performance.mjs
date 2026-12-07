@@ -5,6 +5,7 @@ const root = new URL('../', import.meta.url);
 const html = readFileSync(new URL('index.html', root), 'utf8');
 const bytes = value => Buffer.byteLength(value);
 const size = path => statSync(new URL(path.slice(1), root)).size;
+const persian = readFileSync(new URL('fa/index.html', root), 'utf8');
 const css = html.match(/<style>([\s\S]+?)<\/style>/)[1];
 const scripts = [...html.matchAll(/<script>([\s\S]+?)<\/script>/g)];
 const responsiveImages = [...html.matchAll(/<img [^>]*\bsrcset="([^"]+)"[^>]*>/g)];
@@ -18,13 +19,22 @@ const maximumImageBytes = responsiveImages.reduce((sum, [, srcset]) =>
   sum + Math.max(...srcset.split(',').map(candidate => size(candidate.trim().split(/\s+/)[0]))), 0);
 const fontBytes = fonts.reduce((sum, path) => sum + size(path), 0);
 const uiScriptBytes = scripts.reduce((sum, [, code]) => sum + bytes(code), 0);
-const firstPartyBytes = bytes(html) + maximumImageBytes + fontBytes + size('/logo.svg') + size('/favicon.svg');
+const modules = new Set([...html.matchAll(/<script type="module" src="(\/assets\/[^"]+)"/g)].map(([, path]) => path));
+for (const path of modules) {
+  const module = readFileSync(new URL(path.slice(1), root), 'utf8');
+  for (const [, importedPath] of module.matchAll(/\bfrom ['"](\.\/[^'"]+\.mjs)['"]/g)) {
+    modules.add(new URL(importedPath, 'https://content.invalid' + path).pathname);
+  }
+}
+const externalScriptBytes = [...modules].reduce((sum, path) => sum + size(path), 0);
+const htmlBytes = Math.max(bytes(html), bytes(persian));
+const firstPartyBytes = htmlBytes + externalScriptBytes + maximumImageBytes + fontBytes + size('/logo.svg') + size('/favicon.svg');
 
 for (const [label, used, limit] of [
   ['First-party page (uncompressed, all font weights and largest image per slot)', firstPartyBytes, 375*1024],
-  ['HTML, including inline CSS and JavaScript', bytes(html), 45*1024],
+  ['HTML, including inline CSS and JavaScript', htmlBytes, 45*1024],
   ['Inline CSS', bytes(css), 22*1024],
-  ['Inline JavaScript', uiScriptBytes, 13*1024],
+  ['First-party JavaScript', uiScriptBytes + externalScriptBytes, 20*1024],
 ]) {
   assert(used <= limit, label + ' exceeds ' + limit + ' bytes (actual: ' + used + ')');
   console.log(label + ' — ' + used + ' / ' + limit + ' bytes');

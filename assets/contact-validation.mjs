@@ -3,15 +3,21 @@ const defaults = {
  email: ['یک نشانی ایمیل معتبر وارد کنید.', 'Enter a valid email address.'],
  long: ['متن را تا حد مجاز کوتاه کنید.', 'Shorten this entry to the allowed length.'],
  invalid: ['مقدار این فیلد را بررسی کنید.', 'Check the value in this field.'],
+ timeout: ['پاسخ ارسال نرسید. ممکن است پیام رسیده باشد؛ قبل از ارسال دوباره کمی صبر کنید.', 'The request timed out. Your message may have arrived. Wait before trying again.'],
+ sending: ['در حال ارسال…', 'Sending…'],
+ success: ['پیام شما با موفقیت ارسال شد. از تماس شما سپاسگزارم.', 'Message sent. Thank you for getting in touch.'],
  verification: ['ابتدا بررسی امنیتی را تکمیل کنید.', 'Complete the security check first.'],
  failure: ['ارسال پیام انجام نشد. دوباره تلاش کنید.', 'Unable to send your message. Please try again.'],
 };
+import { setupVerification } from './contact-verification.mjs';
+
 const form = document.querySelector('#contact-form');
+const verification = setupVerification(form);
 const submit = form.querySelector('button[type=submit],button:not([type])');
-const status = form.querySelector('[role=status]');
+const status = form.querySelector('.contact-feedback');
 const caption = submit.querySelector('span');
 const errors = new Map();
-let copy = {}, firstInvalid, focusFrame;
+let copy = {}, firstInvalid, focusFrame, message, sending = false;
 const locale = () => document.documentElement.lang === 'fa' ? 'fa' : 'en';
 const t = (fa,en) => locale() === 'fa' ? fa : en;
 function text(reason) {
@@ -88,38 +94,59 @@ form.addEventListener('input',({target})=>{
  else show(target);
 });
 form.addEventListener('reset',()=>{ for (const field of errors.keys()) clear(field); });
-function statusMessage(message, error=false) {
- status.textContent = message;
- status.classList.toggle('contact-field-warning',Boolean(message) && error);
+function renderStatus() {
+ status.textContent = message ? text(message) : '';
+ status.classList.toggle('contact-field-warning', Boolean(message && message !== 'success'));
+ caption.textContent = sending ? text('sending') : t('ارسال پیام','Send message');
 }
-new MutationObserver(()=>{
+function setStatus(reason) {
+ message = reason;
+ renderStatus();
+}
+new MutationObserver(() => {
  for (const field of errors.keys()) show(field);
- if (!status.textContent) status.classList.remove('contact-field-warning');
+ renderStatus();
 }).observe(document.documentElement,{attributeFilter:['lang']});
-form.addEventListener('submit',async event=>{
+form.addEventListener('submit', async event => {
  event.preventDefault();
+ if (sending) return;
  const data = new FormData(form);
  if (!data.get('cf-turnstile-response')) {
-  statusMessage(text('verification'),true);
+  verification.load();
+  setStatus('verification');
   return;
  }
+ sending = true;
  submit.disabled = true;
- caption.textContent = t('در حال ارسال…','Sending…');
- statusMessage('');
+ setStatus(undefined);
+ let outcome;
+ const signal = AbortSignal.timeout(15000);
  try {
-  const response = await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
+  const response = await fetch(form.action, {
+   method: 'POST', body: data, headers: {Accept:'application/json'}, signal,
+  });
   if (!response.ok) throw new Error('Submission failed');
   form.reset();
-  statusMessage(t('پیام شما با موفقیت ارسال شد. از تماس شما سپاسگزارم.','Message sent. Thank you for getting in touch.'));
+  outcome = 'success';
  } catch {
-  statusMessage(text('failure'),true);
+  outcome = signal.aborted ? 'timeout' : 'failure';
  } finally {
-  try { window.turnstile?.reset(); } catch {}
+  verification.reset();
+  sending = false;
   submit.disabled = false;
-  caption.textContent = t('ارسال پیام','Send message');
+  setStatus(outcome);
  }
 });
-fetch('https://melksanj.sabervanaki.ir/api/validation-copy',{credentials:'omit'})
- .then(response=>response.ok?response.json():{})
- .then(values=>{copy=values;for(const field of errors.keys())show(field);})
- .catch(()=>{});
+
+async function loadCustomCopy() {
+ try {
+  const response = await fetch('https://melksanj.sabervanaki.ir/api/validation-copy', {
+   credentials: 'omit', signal: AbortSignal.timeout(4000),
+  });
+  if (!response.ok) return;
+  copy = await response.json();
+  for (const field of errors.keys()) show(field);
+  renderStatus();
+ } catch {}
+}
+form.addEventListener('focusin', loadCustomCopy, {once:true});
