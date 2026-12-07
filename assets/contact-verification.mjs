@@ -8,6 +8,9 @@ export function setupVerification(form) {
  };
  let state = 'idle';
  let widgetId;
+ let widgetTheme;
+ let generation = 0;
+ const currentTheme = () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
  let timer;
 
  function renderStatus() {
@@ -23,16 +26,19 @@ export function setupVerification(form) {
  }
 
  function renderWidget() {
+  const active = ++generation;
+  const onState = next => () => { if (active === generation) setState(next); };
+  widgetTheme = currentTheme();
   try {
    widgetId = window.turnstile.render(container, {
     sitekey: container.dataset.sitekey,
-    theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+    theme: widgetTheme,
     size: container.dataset.size,
     retry: 'never',
-    callback: () => setState('ready'),
-    'error-callback': () => setState('failed'),
-    'expired-callback': () => setState('failed'),
-    'timeout-callback': () => setState('failed'),
+    callback: onState('ready'),
+    'error-callback': onState('failed'),
+    'expired-callback': onState('failed'),
+    'timeout-callback': onState('failed'),
    });
    if (state === 'loading') setState('ready');
   } catch {
@@ -82,7 +88,20 @@ export function setupVerification(form) {
    load();
   }
  });
- new MutationObserver(renderStatus).observe(document.documentElement,{attributeFilter:['lang']});
+ new MutationObserver(() => {
+  renderStatus();
+  if (widgetId === undefined || widgetTheme === currentTheme()) return;
+
+  generation++;
+  try {
+   window.turnstile.remove(widgetId);
+   widgetId = undefined;
+   setState('loading');
+   renderWidget();
+  } catch {
+   setState('failed');
+  }
+ }).observe(document.documentElement, {attributeFilter: ['lang', 'data-theme']});
  if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
    if (!entries.some(entry => entry.isIntersecting)) return;

@@ -10,9 +10,10 @@ html { scroll-behavior: smooth }
 }
 .section-action:hover { border-color: var(--lime) }
 .primary-action { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink) }
-.primary-action:hover { background: #e3ff81 }
+.primary-action:hover { background: var(--accent-hover) }
 .wave { border: 1px solid var(--line); background: var(--wave-bg) }
 .wave canvas { display: block }
+[data-theme=light] .wave-label { background: var(--wave-bg) }
 .skill-strip {
   display: flex; align-items: center; gap: 8px; padding-block: 5px; margin-block-end: 38px;
   border-block-end: 1px solid var(--line);
@@ -133,7 +134,7 @@ html[lang=en] .mono, html[lang=en] .site-nav { font-family: var(--font-label); f
   grid-template-columns: minmax(0, .64fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); padding-block-start: 6px;
 }
 .contact .contact-intro h2 { font-size: clamp(38px, 4.2vw, 62px); margin-block-end: 12px }
-.contact .contact-intro h2 span { color: var(--accent-ink); background: var(--accent-fill); box-decoration-break: clone }
+.contact .contact-intro h2 span { color: var(--contact-highlight-ink); background: var(--contact-highlight); box-decoration-break: clone }
 .contact-links { display: grid; gap: 12px; margin-top: 28px }
 .contact-links a {
   display: flex; align-items: center; gap: 11px; min-width: 0; padding: 12px 16px;
@@ -146,8 +147,9 @@ html[lang=en] .mono, html[lang=en] .site-nav { font-family: var(--font-label); f
 .contact .contact-form { background: transparent; border-color: var(--line); gap: 18px }
 .contact .contact-form :is(input,textarea) { background: var(--field); border-color: var(--field-line); font-size: 14px }
 .contact .contact-form textarea { min-height: 140px }
-.contact .contact-send { background: var(--accent-fill); min-height: 52px; letter-spacing: .08em; font-size: 12px }
-.contact .contact-send:hover { background: #e4ff83 }
+[data-theme=light] .contact-form :is(input,textarea)::placeholder { color: var(--muted); opacity: 1 }
+.contact .contact-send { background: var(--accent-fill); color: var(--accent-ink); min-height: 52px; letter-spacing: .08em; font-size: 12px }
+.contact .contact-send:hover { background: var(--accent-hover) }
 .contact-field-head { display: flex; justify-content: space-between; gap: 10px }
 #contact-character-count { font-variant-numeric: tabular-nums; white-space: nowrap }
 @media (max-width: 760px) {
