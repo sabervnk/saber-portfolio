@@ -33,6 +33,8 @@
     influence = motion.matches ? 0 : influence + (targetInfluence - influence) * easing;
     const phase = motion.matches ? 0 : (timestamp * .00125) % (turn * 2);
 
+    const light = document.documentElement.dataset.theme === 'light';
+    const waveColor = light ? '76,111,19' : '210,255,36';
     context.clearRect(0, 0, width, height);
     context.lineWidth = .8;
     for (const ribbon of ribbons) {
@@ -53,11 +55,11 @@
         if (index === 0) context.moveTo(sample.x * width, y * height);
         else context.lineTo(sample.x * width, y * height);
       }
-      context.strokeStyle = `rgba(210,255,36,${.19 + (ribbon + 1) * .15})`;
+      context.strokeStyle = `rgba(${waveColor},${.19 + (ribbon + 1) * .15})`;
       context.stroke();
     }
 
-    context.strokeStyle = 'rgba(212,255,36,.52)';
+    context.strokeStyle = `rgba(${waveColor},.52)`;
     context.lineWidth = 1;
     for (const [x, y, sx, sy] of [[12,15,1,1],[width-12,15,-1,1],[12,height-50,1,-1],[width-12,height-50,-1,-1]]) {
       context.beginPath();
@@ -122,5 +124,6 @@
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', synchronize);
   window.addEventListener('pageshow', synchronize);
+  new MutationObserver(synchronize).observe(document.documentElement, {attributeFilter: ['data-theme']});
   resize();
 })();

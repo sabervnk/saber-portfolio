@@ -26,7 +26,7 @@ export function setupVerification(form) {
   try {
    widgetId = window.turnstile.render(container, {
     sitekey: container.dataset.sitekey,
-    theme: container.dataset.theme,
+    theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
     size: container.dataset.size,
     retry: 'never',
     callback: () => setState('ready'),

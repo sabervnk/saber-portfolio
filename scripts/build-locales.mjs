@@ -3,6 +3,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const english = readFileSync(new URL('index.html', root), 'utf8');
 const translations = [
+  ["aria-label=\"Dark mode\"", "aria-label=\"حالت تاریک\""],
   [
     "<html lang=\"en\">",
     "<html lang=\"fa\" dir=\"rtl\">"
