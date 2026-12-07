@@ -212,7 +212,9 @@ html[lang=fa] .project .arrow:hover,html[lang=fa] .project .arrow:focus-visible{
   display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
   gap:clamp(12px,2vw,30px); min-height:72px; padding-block:8px;
   border-block-end:1px solid var(--line); background:transparent;
+  transition:background-color .18s ease;
 }
+.site-header[data-scrolled] { background-color:var(--bg) }
 .site-header .brand { color:var(--ink); text-decoration:none }
 .site-navigation, .site-nav, .site-index, .header-controls { display:flex; align-items:center }
 .site-navigation { justify-content:flex-end; gap:clamp(16px,2.7vw,44px); min-width:0 }
