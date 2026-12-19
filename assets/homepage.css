@@ -71,8 +71,7 @@ html[lang=fa] .skill-list li { direction: rtl; padding-inline: 0 clamp(9px, 1.5v
 .contact .contact-form textarea { min-height: 120px }
 @media (max-width: 760px) {
   #top, #works, #about, #contact { scroll-margin-block-start: 128px }
-  .hero, .about-layout, .contact .contact-layout, html[lang=fa] .contact .contact-layout { grid-template-columns: minmax(0, 1fr) }
-  .about .profile-card { grid-template-columns: minmax(0, 105px) minmax(0, 1fr) }
+  .hero { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 430px) {
   .contact .contact-form { grid-template-columns: minmax(0, 1fr) }
@@ -153,8 +152,14 @@ html[lang=en] .mono, html[lang=en] .site-nav { font-family: var(--font-label); f
 .contact-field-head { display: flex; justify-content: space-between; gap: 10px }
 #contact-character-count { font-variant-numeric: tabular-nums; white-space: nowrap }
 @media (max-width: 760px) {
-  .contact .contact-layout, html[lang=fa] .contact .contact-layout { grid-template-columns: minmax(0, 1fr) }
-  .about .profile-card { grid-template-columns: minmax(0, 110px) minmax(0, 1fr); gap: 14px }
+  .about-layout, .contact .contact-layout, html[lang=fa] .contact .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about .profile-card {
+    grid-template-columns: clamp(76px, 24vw, 110px) minmax(0, 1fr);
+    padding: clamp(12px, 4vw, 19px);
+    gap: 14px;
+  }
   .contact .contact-form :is(input, textarea) { font-size: 16px }
 }
 

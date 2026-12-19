@@ -163,9 +163,26 @@ html[lang=fa] .project p{font-size:clamp(13px,1.15vw,17px);line-height:1.55;over
 html[lang=fa] .project .arrow{min-width:44px;transform:scaleX(-1)}
 html[lang=fa] .project .arrow:hover,html[lang=fa] .project .arrow:focus-visible{transform:scaleX(-1) rotate(-8deg)}
 @media(max-width:760px){
-  html[lang=fa] .project{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"top" "art" "bottom";aspect-ratio:auto;min-height:0;row-gap:12px}
-  html[lang=fa] .project h2{font-size:clamp(32px,9vw,56px)}
-  html[lang=fa] .project .side{display:none}
+  html[lang] .project {
+    display:grid;
+    grid-template: "top" auto "art" auto "bottom" auto / minmax(0,1fr);
+    aspect-ratio:auto;
+    min-height:0;
+    gap:14px;
+  }
+  .project-top{grid-area:top}
+  html[lang] .project .art {
+    grid-area:art;
+    position:static;
+    width:min(100%,500px);
+    height:auto;
+    aspect-ratio:1.72;
+    justify-self:center;
+  }
+  html[lang] .project .side{display:none}
+  .project-bottom{grid-area:bottom}
+  html[lang] .project h2{font-size:clamp(32px,9vw,56px)}
+  html[lang] .project p{font-size:clamp(13px,3.5vw,16px);line-height:1.5}
 }
 
 .contact-field-warning{
@@ -250,7 +267,7 @@ html[lang=en] :is(.site-nav,.site-index) { font-size:11px; letter-spacing:.12em 
   .site-navigation { grid-area:2 / 1 / auto / -1; justify-content:stretch }
   .site-nav { width:100%; justify-content:space-between }
 }
-</style><link rel="stylesheet" href="/assets/homepage.css?v=light-2"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"></head><body><main id="top"><header class="site-header">
+</style><link rel="stylesheet" href="/assets/homepage.css?v=mobile-3"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"></head><body><main id="top"><header class="site-header">
   <a class="brand" href="#top" aria-label="Back to top"><img class="mark" src="/logo.svg" alt="" width="64" height="36"><span class="brand-name">Saber Vanaki.</span></a>
   <div class="site-navigation">
     <nav class="site-nav mono" aria-label="Page sections">
