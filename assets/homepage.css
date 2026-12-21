@@ -169,3 +169,22 @@ html[lang=en] .mono, html[lang=en] .site-nav { font-family: var(--font-label); f
 @media (min-width: 1300px) {
   .about, .contact { margin-inline: calc(-1 * min(56px, (100vw - 1300px) / 10)) }
 }
+
+#theme-toggle span { grid-area:1/1 }
+[data-theme=light] .theme-sun, :root:not([data-theme=light]) .theme-moon { opacity:0; rotate:-40deg; scale:.6 }
+@media(prefers-reduced-motion:no-preference) {
+  #theme-toggle span { transition:opacity .18s,rotate .22s,scale .22s }
+  :is(button,.section-action,.project-link,.contact-links a,.header-controls a,summary):not(:disabled) {
+    transition:scale .26s cubic-bezier(.25,.85,.35,1.45),color .16s,background-color .16s,border-color .16s
+  }
+  :is(button,.section-action,.project-link,.contact-links a,.header-controls a,summary):not(:disabled):active {
+    scale:.975; transition-duration:.075s
+  }
+  :is(.projects,.contact-links)>*, details[open]>p { animation:arrive .24s ease-out backwards }
+  :is(.projects,.contact-links)>:nth-child(2) { animation-delay:.045s }
+  @media(hover:hover) and (pointer:fine) {
+    .project .art { transition:rotate .22s ease-out }
+    .project:hover .art { rotate:1 1 0 2deg }
+  }
+}
+@keyframes arrive { from { opacity:.84; translate:0 6px } }
