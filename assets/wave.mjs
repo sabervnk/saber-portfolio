@@ -2,7 +2,6 @@
   const canvas = document.querySelector('#wave');
   const context = canvas.getContext('2d');
   if (!context) return;
-  const waveColor = getComputedStyle(document.documentElement).getPropertyValue('--brand-green').trim();
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const isStatic = () => motion.matches || document.documentElement.hasAttribute('data-static-wave');
@@ -35,9 +34,10 @@
     influence = isStatic() ? 0 : influence + (targetInfluence - influence) * easing;
     const phase = isStatic() ? 0 : (timestamp * .00125) % (turn * 2);
 
+    const light = document.documentElement.dataset.theme === 'light';
+    const waveColor = light ? '50,82,21' : '210,255,36';
     context.clearRect(0, 0, width, height);
-    context.strokeStyle = waveColor;
-    context.lineWidth = 1;
+    context.lineWidth = light ? 1 : .8;
     for (const ribbon of ribbons) {
       context.beginPath();
       for (let index = 0; index < samples.length; index++) {
@@ -56,11 +56,11 @@
         if (index === 0) context.moveTo(sample.x * width, y * height);
         else context.lineTo(sample.x * width, y * height);
       }
-      context.globalAlpha = .27 + (ribbon + 1) * .15;
+      context.strokeStyle = `rgba(${waveColor},${(light ? .30 : .19) + (ribbon + 1) * .15})`;
       context.stroke();
     }
 
-    context.globalAlpha = .52;
+    context.strokeStyle = `rgba(${waveColor},.52)`;
     context.lineWidth = 1;
     for (const [x, y, sx, sy] of [[12,15,1,1],[width-12,15,-1,1],[12,height-50,1,-1],[width-12,height-50,-1,-1]]) {
       context.beginPath();
@@ -69,7 +69,6 @@
       context.lineTo(x, y + sy * 12);
       context.stroke();
     }
-    context.globalAlpha = 1;
     if (!isStatic()) synchronize();
   }
 
