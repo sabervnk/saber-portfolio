@@ -3,6 +3,11 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const english = readFileSync(new URL('index.html', root), 'utf8');
 const translations = [
+  ['How contact data is handled','نحوهٔ استفاده از اطلاعات تماس'],
+  ['Privacy and browser data','حریم خصوصی و داده‌های مرورگر'],
+  ['Your name, email, subject and message are sent through Formspree so Saber Vanaki can respond. Cloudflare Turnstile runs when you use the contact form to help prevent spam. The form also fetches validation wording from Melksanj without sending the fields you enter.','نام، ایمیل، موضوع و متن پیام از طریق Formspree ارسال می‌شوند تا صابر ونکی پاسخ دهد. هنگام استفاده از فرم تماس، Cloudflare Turnstile برای جلوگیری از پیام‌های ناخواسته اجرا می‌شود. متن راهنمای اعتبارسنجی از ملک‌سنج دریافت می‌شود و مقادیر واردشده در فرم به ملک‌سنج ارسال نمی‌شوند.'],
+  ['Your display theme is saved on this device. For questions about contact data, or to ask for access, correction or deletion, email ','تنظیم ظاهر سایت در همین دستگاه ذخیره می‌شود. برای پرسش یا درخواست دسترسی، اصلاح یا حذف اطلاعات تماس، به این نشانی ایمیل بزنید. '],
+
   ["aria-label=\"Dark mode\"", "aria-label=\"حالت تاریک\""],
   [
     "<html lang=\"en\">",
@@ -278,8 +283,8 @@ const translations = [
     "data-copy=\"contact-kicker\">۰۴ / تماس<"
   ],
   [
-    "data-copy=\"reply-time\">Replies within 1–2 days<",
-    "data-copy=\"reply-time\">پاسخ ظرف ۱ تا ۲ روز<"
+    "data-copy=\"reply-time\">Work inquiries<",
+    "data-copy=\"reply-time\">پرسش‌های همکاری<"
   ],
   [
     "data-copy=\"contact-email\">Email<",
