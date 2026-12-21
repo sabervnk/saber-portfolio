@@ -17,10 +17,9 @@ toggle.addEventListener('click', () => {
 });
 
 const header = document.querySelector('.site-header');
-function updateHeaderBackground() {
-  header.toggleAttribute('data-scrolled', window.scrollY > 0);
-}
-
-window.addEventListener('scroll', updateHeaderBackground, {passive: true});
-window.addEventListener('pageshow', updateHeaderBackground);
-updateHeaderBackground();
+const updateHeaderHeight = () => {
+  root.style.setProperty('--site-header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+};
+updateHeaderHeight();
+if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
+else window.addEventListener('resize', updateHeaderHeight);
