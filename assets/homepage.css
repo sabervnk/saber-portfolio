@@ -121,7 +121,7 @@ html[lang=en] .mono, html[lang=en] .site-nav { font-family: var(--font-label); f
   background: transparent; padding: 19px; border-color: var(--line);
 }
 .about .profile-card img { object-fit: cover; aspect-ratio: 3 / 4 }
-.profile-kicker { display: block; color: var(--muted); margin-block: 5px 9px }
+.profile-kicker { display: block; color: var(--lime); margin-block: 5px 9px }
 .profile-action { margin-block-start: 10px; font-size: 11px; min-height: 35px; padding-inline: 13px }
 .practice h3 { font-size: clamp(22px, 2vw, 32px); line-height: 1.12 }
 .practice p { margin-block: 16px 28px }
@@ -141,7 +141,7 @@ html[lang=en] .mono, html[lang=en] .site-nav { font-family: var(--font-label); f
 }
 .contact-links a:hover, .contact-links a:focus-visible { border-color: var(--lime) }
 .contact-links small { display: block; color: var(--muted); font-size: 10px }
-.contact-icon { display: grid; place-items: center; flex: 0 0 32px; min-height: 32px; border-radius: 6px; background: var(--accent-fill); color: var(--accent-ink) }
+.contact-icon { display: grid; place-items: center; flex: 0 0 32px; min-height: 32px; border-radius: 6px; background: var(--chip); color: var(--lime) }
 .contact .contact-form { background: transparent; border-color: var(--line); gap: 18px }
 .contact .contact-form :is(input,textarea) { background: var(--field); border-color: var(--field-line); font-size: 14px }
 .contact .contact-form textarea { min-height: 140px }
@@ -163,6 +163,7 @@ html[lang=en] .mono, html[lang=en] .site-nav { font-family: var(--font-label); f
 }
 
 /* Match the reference sections while keeping the rest of the page in its existing grid. */
+.about, .contact { --lime: var(--section-accent) }
 .contact .contact-intro h2 { font-size: clamp(38px, 3.5vw, 49px) }
 .contact .contact-intro p { max-width: 37ch }
 @media (min-width: 1300px) {
