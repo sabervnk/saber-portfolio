@@ -102,14 +102,8 @@ export function setupVerification(form) {
    setState('failed');
   }
  }).observe(document.documentElement, {attributeFilter: ['lang', 'data-theme']});
- if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-   if (!entries.some(entry => entry.isIntersecting)) return;
-   observer.disconnect();
-   load();
-  }, {rootMargin:'320px 0px'});
-  observer.observe(form);
- } else load();
- form.addEventListener('focusin', load);
+ form.addEventListener('focusin', event => {
+  if (event.target.matches('input:not([type=hidden]), textarea, button[type=submit]')) load();
+ });
  return {load, reset};
 }
